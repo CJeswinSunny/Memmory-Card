@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Duel - Playing</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="game-container">
+
+        <header class="game-header">
+            <div class="score-box player-score-box">
+                <span class="label">Player</span>
+                <span id="player-score" class="score">
+                    <%= scores.player %>
+                </span>
+            </div>
+
+            <div class="turn-indicator">
+                <span id="turn-text">
+                    <%= turn==='player' ? 'Your Turn' : 'AI Turn' %>
+                </span>
+                <div id="ai-thinking" class="hidden">Thinking...</div>
+            </div>
+
+            <div class="score-box ai-score-box">
+                <span class="label">AI (<%= difficulty %>)</span>
+                <span id="ai-score" class="score">
+                    <%= scores.ai %>
+                </span>
+            </div>
+        </header>
+
+        <div class="game-board">
+            <% deck.forEach((card, index)=> { %>
+                <div class="card <%= card.status === 'revealed' ? 'flipped' : '' %>" data-index="<%= index %>">
+                    <div class="card-inner">
+                        <div class="card-front">?</div>
+                        <div class="card-back">
+                            <%= card.value || '' %>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+        </div>
+
+        <a href="/" class="btn-quit">Quit Game</a>
+    </div>
+
+    <!-- Modal for Result -->
+    <div id="result-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="winner-text"></h2>
+            <p>Final Score: <span id="final-score"></span></p>
+            <button onclick="window.location.href='/'">Play Again</button>
+        </div>
+    </div>
+
+    <script src="/js/game.js"></script>
+</body>
+
+</html>

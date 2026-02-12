@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Duel</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container landing-container">
+        <h1 class="game-title">Memory Duel</h1>
+        <p class="subtitle">Challenge the AI in a battle of wits.</p>
+        
+        <form action="/start-game" method="POST" class="difficulty-form">
+            <label for="difficulty">Select Difficulty:</label>
+            <select name="difficulty" id="difficulty">
+                <option value="easy">Easy (Random)</option>
+                <option value="medium">Medium (Smart)</option>
+                <option value="hard">Hard (Genius)</option>
+            </select>
+            
+            <button type="submit" class="btn-start">Start Game</button>
+        </form>
+    </div>
+    
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+</body>
+</html>
